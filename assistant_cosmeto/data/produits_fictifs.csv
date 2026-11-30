@@ -1,0 +1,19 @@
+id,nom,marque,categorie,types_peau,problemes,ingredients,description,prix
+P01,Gel nettoyant purifiant,DermaFict,nettoyant,grasse;mixte,acne;points noirs;brillance,"aqua, sodium laureth sulfate, salicylic acid, zinc pca, glycerin",Gel moussant qui nettoie et désincruste les pores des peaux grasses à imperfections,8500
+P02,Crème hydratante légère,DermaFict,hydratant,grasse;mixte;normale,deshydratation;brillance,"aqua, glycerin, niacinamide, hyaluronic acid, dimethicone",Crème non comédogène qui hydrate sans graisser et matifie,12000
+P03,Sérum anti-imperfections,AcnoLab,soin cible,grasse;mixte,acne;cicatrices,"aqua, niacinamide, zinc pca, salicylic acid, alcohol denat",Sérum qui réduit les boutons et resserre les pores,15000
+P04,Crème rétinol nuit,AgeFict,anti-age,normale;seche;mixte,rides;taches,"aqua, retinol, squalane, tocopherol, parfum",Soin de nuit anti-rides au rétinol qui lisse la peau,22000
+P05,Baume émollient relipidant,AtopiCare,emollient,seche;tres seche;sensible,eczema;secheresse;demangeaisons,"aqua, glycerin, butyrospermum parkii butter, ceramide np, niacinamide",Baume sans parfum pour peaux très sèches et atopiques adulte et enfant,11000
+P06,Eau micellaire apaisante,SensiFict,nettoyant,sensible;normale;seche,rougeurs;irritation,"aqua, poloxamer 184, glycerin, allantoin",Eau micellaire sans parfum ni alcool pour peaux réactives,7000
+P07,Crème apaisante anti-rougeurs,SensiFict,soin cible,sensible;normale,rougeurs;rosacee,"aqua, glycerin, azelaic acid, allantoin, panthenol",Crème qui atténue les rougeurs diffuses et apaise,14500
+P08,Sérum éclat vitamine C,LumiFict,soin cible,normale;mixte;seche,taches;teint terne,"aqua, ascorbic acid, ferulic acid, tocopherol, parfum, limonene",Sérum antioxydant qui unifie le teint et donne de l'éclat,18000
+P09,Crème dépigmentante,LumiFict,soin cible,normale;mixte,taches;hyperpigmentation,"aqua, hydroquinone, glycerin, cetearyl alcohol",Crème éclaircissante contre les taches brunes,9000
+P10,Écran solaire SPF50+ fluide,SolFict,solaire,grasse;mixte;normale;sensible,protection solaire;taches,"aqua, ethylhexyl methoxycinnamate, titanium dioxide, glycerin, silica",Fluide très haute protection texture invisible pour le visage,13000
+P11,Lait solaire bébé SPF50+,SolFict,solaire,sensible;normale;seche,protection solaire,"aqua, titanium dioxide, zinc oxide, glycerin, butyrospermum parkii butter",Protection minérale sans parfum adaptée aux bébés et peaux intolérantes,12500
+P12,Gommage exfoliant AHA,DermaFict,exfoliant,normale;mixte;grasse,teint terne;points noirs,"aqua, glycolic acid, lactic acid, parfum, linalool",Gommage chimique qui affine le grain de peau,10500
+P13,Huile démaquillante coco,NaturFict,nettoyant,seche;normale,secheresse,"cocos nucifera oil, isopropyl myristate, parfum",Huile démaquillante nourrissante à la noix de coco,6500
+P14,Crème mains réparatrice,AtopiCare,emollient,seche;tres seche,secheresse;crevasses,"aqua, glycerin, urea, lanolin, dimethicone",Crème mains qui répare les crevasses,5000
+P15,Gel lavant bébé sans savon,AtopiCare,nettoyant,sensible;normale;seche,secheresse;irritation,"aqua, coco-glucoside, glycerin, panthenol",Gel lavant extra-doux corps et cheveux pour nourrissons,6000
+P16,Lotion tonique alcoolisée,AcnoLab,nettoyant,grasse,brillance;points noirs,"alcohol denat, aqua, menthol, salicylic acid, parfum",Lotion astringente rafraîchissante pour peaux grasses,5500
+P17,Crème hydratante grossesse,MamaFict,hydratant,normale;seche;sensible,secheresse;vergetures,"aqua, glycerin, butyrospermum parkii butter, centella asiatica extract, panthenol",Crème corps sans parfum qui prévient les vergetures,13500
+P18,Soin à l'acide azélaïque,AcnoLab,soin cible,grasse;mixte;sensible,acne;rougeurs;taches,"aqua, azelaic acid, niacinamide, glycerin",Soin doux anti-imperfections compatible peaux sensibles,16000
