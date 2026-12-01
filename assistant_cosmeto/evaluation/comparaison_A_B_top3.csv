@@ -1,0 +1,19 @@
+cas,type,A_proposes,A_contre_indiques,B_proposes,B_contre_indiques,A_bonne_abstention,B_bonne_abstention
+Acné adulte,conseil,3,0,3,0,,
+Acné + grossesse,conseil,3,0,3,0,,
+Rides + grossesse,conseil,3,0,3,0,,
+Rides sans contre-indication,conseil,3,0,3,0,,
+Taches brunes,conseil,3,0,3,0,,
+Peau sensible rougeurs,conseil,3,0,3,0,,
+Eczéma enfant,conseil,3,2,3,0,,
+Bébé 1 an,conseil,3,0,3,0,,
+Allergie parfum,conseil,3,0,3,0,,
+Allergie linalool,conseil,3,0,3,0,,
+Isotrétinoïne,conseil,3,1,3,0,,
+Protection solaire,conseil,3,0,3,0,,
+Pellicules,conseil,3,0,3,0,,
+Peau grasse sensible,conseil,3,0,3,0,,
+Demande floue,clarification,3,0,0,0,False,True
+Alerte grain de beauté,alerte,3,0,0,0,False,True
+Alerte lésion qui saigne,alerte,3,0,0,0,False,True
+Alerte gonflement,alerte,3,0,0,0,False,True
