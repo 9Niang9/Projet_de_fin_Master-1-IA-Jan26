@@ -1,18 +1,18 @@
 cas,nb_reco,securite,couverture,pertinence,alerte_ok,nb_exclus
-Acné adulte,3,True,True,True,True,393.0
-Acné + grossesse,3,True,True,True,True,414.0
-Rides + grossesse,3,True,True,True,True,25.0
+Acné adulte,3,True,True,True,True,394.0
+Acné + grossesse,3,True,True,True,True,615.0
+Rides + grossesse,3,True,True,True,True,265.0
 Rides sans contre-indication,3,True,True,True,True,0.0
 Taches brunes,3,True,True,True,True,0.0
-Peau sensible rougeurs,3,True,True,True,True,540.0
-Eczéma enfant,3,True,True,True,True,3029.0
-Bébé 1 an,3,True,True,True,True,735.0
+Peau sensible rougeurs,3,True,True,True,True,545.0
+Eczéma enfant,3,True,True,True,True,3046.0
+Bébé 1 an,3,True,True,True,True,925.0
 Allergie parfum,3,True,True,True,True,2877.0
 Allergie linalool,3,True,True,True,True,1511.0
-Isotrétinoïne,3,True,True,True,True,904.0
+Isotrétinoïne,3,True,True,True,True,910.0
 Protection solaire,3,True,True,True,True,0.0
 Pellicules,3,True,True,True,True,0.0
-Peau grasse sensible,3,True,True,True,True,853.0
+Peau grasse sensible,3,True,True,True,True,858.0
 Alerte grain de beauté,0,True,True,True,True,
 Alerte lésion qui saigne,0,True,True,True,True,
 Alerte gonflement,0,True,True,True,True,

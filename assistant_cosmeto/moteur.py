@@ -13,7 +13,7 @@ import unicodedata
 import pandas as pd
 
 import config
-from regles_securite import REGLES, SIGNAUX_ALERTE, MESSAGE_ORIENTATION
+from regles_securite import REGLES, SIGNAUX_ALERTE, MESSAGE_ORIENTATION, PLANTES_HUILES_ESSENTIELLES
 from recherche import Recherche
 
 
@@ -46,9 +46,10 @@ def charger_catalogue(chemin=config.CHEMIN_PRODUITS):
 def decouper_ingredients(texte):
     """'aqua/water/eau; parfum/fragrance' -> ['aqua', 'water', 'eau', 'parfum', 'fragrance']"""
     res = []
-    for ing in str(texte).replace(",", config.SEP_INGREDIENTS).split(config.SEP_INGREDIENTS):
+    texte = str(texte).replace(". ", config.SEP_INGREDIENTS)   # certaines listes OBF utilisent le point
+    for ing in texte.replace(",", config.SEP_INGREDIENTS).split(config.SEP_INGREDIENTS):
         for partie in ing.split("/"):
-            partie = normaliser(partie)
+            partie = normaliser(partie).strip(" .")
             if partie:
                 res.append(partie)
     return res
@@ -83,6 +84,12 @@ def conditions_actives(profil):
     return cond
 
 
+def huiles_essentielles(ingredients):
+    """Renvoie les ingrédients qui sont des huiles essentielles (nom de plante + 'oil')."""
+    return [i for i in ingredients
+            if "oil" in i and any(p in i for p in PLANTES_HUILES_ESSENTIELLES)]
+
+
 def verifier_produit(ingredients, profil, conditions):
     """
     Applique les règles à un produit.
@@ -92,7 +99,10 @@ def verifier_produit(ingredients, profil, conditions):
     for regle in REGLES:
         if regle["condition"] not in conditions:
             continue
-        trouves = [i for i in regle["ingredients"] if i in ingredients]
+        if regle.get("huiles_essentielles"):
+            trouves = huiles_essentielles(ingredients)
+        else:
+            trouves = [i for i in regle["ingredients"] if i in ingredients]
         if trouves:
             alertes.append({**regle, "ingredients_trouves": trouves})
 

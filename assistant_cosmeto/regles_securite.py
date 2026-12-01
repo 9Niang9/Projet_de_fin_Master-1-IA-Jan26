@@ -29,6 +29,16 @@ IRRITANTS = ["menthol", "camphor"]
 COMEDOGENES = ["isopropyl myristate", "cocos nucifera oil", "lanolin", "isopropyl palmitate"]
 CONSERVATEURS_SENSIBILISANTS = ["methylisothiazolinone", "methylchloroisothiazolinone"]
 
+# Huiles essentielles : noms de plantes (en latin) repris de la liste de prepare_obf.py
+# (Mamadou) et complétés. Un ingrédient est une huile essentielle s'il contient
+# un de ces noms ET le mot "oil" (ex : "melaleuca alternifolia leaf oil").
+# -> un extrait ("leaf extract") ou une eau florale ("flower water") ne compte pas.
+PLANTES_HUILES_ESSENTIELLES = [
+    "melaleuca alternifolia", "lavandula", "mentha", "eucalyptus", "rosmarinus",
+    "citrus", "cananga odorata", "cymbopogon", "salvia sclarea", "thymus",
+    "litsea cubeba", "pelargonium", "juniperus", "cinnamomum", "eugenia caryophyllus",
+]
+
 # ---------------------------------------------------------------------------
 # Règles : chaque règle = une situation client + des ingrédients + un niveau
 # "condition" est le nom d'un champ du profil client (voir moteur.py)
@@ -86,8 +96,33 @@ REGLES = [
         "condition": "grossesse",
         "ingredients": ALLERGENES_PARFUM,
         "niveau": "prudence",
-        "motif": "Huiles essentielles / allergènes parfumés : prudence pendant la grossesse.",
+        "motif": "Allergènes parfumés : prudence pendant la grossesse.",
         "source": "Conseil officinal",
+    },
+    {
+        "code": "G04",
+        "condition": "grossesse",
+        "huiles_essentielles": True,
+        "niveau": "deconseille",
+        "motif": "Huile essentielle : déconseillée pendant la grossesse et l'allaitement "
+                 "sans avis du pharmacien.",
+        "source": "Conseil officinal",
+    },
+    {
+        "code": "E02",
+        "condition": "enfant_moins_3_ans",
+        "huiles_essentielles": True,
+        "niveau": "deconseille",
+        "motif": "Huile essentielle : déconseillée chez l'enfant de moins de 3 ans.",
+        "source": "Conseil officinal",
+    },
+    {
+        "code": "S04",
+        "condition": "peau_sensible",
+        "huiles_essentielles": True,
+        "niveau": "prudence",
+        "motif": "Huile essentielle : risque d'irritation sur peau sensible.",
+        "source": "Conseil dermatologique courant",
     },
     # --- Peau sensible / rosacée ---
     {
