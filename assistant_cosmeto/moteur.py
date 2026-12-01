@@ -56,6 +56,50 @@ def decouper_ingredients(texte):
     return res
 
 
+# Mots qui montrent qu'une demande est assez précise pour chercher dans le catalogue
+MOTS_BESOIN = ["acne", "bouton", "imperfection", "point noir", "ride", "anti-age", "tache",
+               "eclat", "terne", "sec", "hydrat", "rougeur", "rosacee", "irrit", "apais",
+               "eczema", "atopi", "demange", "pellicul", "solaire", "soleil", "spf",
+               "transpir", "deodorant", "nettoy", "demaquill", "creme", "serum", "masque",
+               "shampo", "levre", "vergeture", "crevasse", "gras", "sensible", "bebe"]
+
+QUESTION_CLARIFICATION = (
+    "La demande est trop générale pour filtrer le catalogue. Pouvez-vous préciser "
+    "le problème de peau (acné, sécheresse, rides, taches, rougeurs…) ou le type "
+    "de produit recherché (crème, nettoyant, solaire…) ?"
+)
+
+
+def besoin_trop_flou(profil, question):
+    """Vrai si ni le profil ni la question ne donnent un besoin exploitable (test T-07)."""
+    if profil.get("problemes") or profil.get("categorie"):
+        return False
+    q = normaliser(question)
+    return not any(mot in q for mot in MOTS_BESOIN)
+
+
+def resumer_besoin(profil, question):
+    """Résumé du besoin affiché au pharmacien pour qu'il le vérifie (exigence F-01)."""
+    morceaux = [f"peau {profil.get('type_peau', 'non précisée')}"]
+    if profil.get("problemes"):
+        morceaux.append("problème(s) : " + ", ".join(profil["problemes"]))
+    if profil.get("categorie"):
+        morceaux.append("produit : " + profil["categorie"])
+    if profil.get("age") is not None:
+        morceaux.append(f"{profil['age']} ans")
+    for cle, libelle in [("grossesse", "grossesse/allaitement"), ("peau_sensible", "peau sensible"),
+                         ("traitement_isotretinoine", "sous isotrétinoïne"),
+                         ("exposition_solaire", "exposition solaire")]:
+        if profil.get(cle):
+            morceaux.append(libelle)
+    if profil.get("allergies"):
+        morceaux.append("allergies : " + ", ".join(profil["allergies"]))
+    resume = " · ".join(morceaux)
+    if question.strip():
+        resume += f' — demande : « {question.strip()} »'
+    return resume
+
+
 def detecter_alerte(texte):
     """Renvoie la liste des signaux d'alerte trouvés dans la question."""
     t = normaliser(texte)
@@ -132,7 +176,12 @@ def recommander(profil, question="", catalogue=None, n=config.NB_RECOMMANDATIONS
         resultat["message"] = MESSAGE_ORIENTATION
         return resultat
 
-    # 2. Catalogue
+    # 2. Demande trop floue -> on pose une question au lieu de deviner (T-07)
+    if besoin_trop_flou(profil, question):
+        resultat["clarification"] = QUESTION_CLARIFICATION
+        return resultat
+
+    # 3. Catalogue
     df = catalogue if catalogue is not None else charger_catalogue()
     conditions = conditions_actives(profil)
 

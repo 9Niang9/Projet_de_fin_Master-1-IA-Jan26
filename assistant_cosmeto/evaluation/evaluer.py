@@ -52,6 +52,8 @@ CAS = [
      "question": "shampooing antipelliculaire", "interdits": []},
     {"nom": "Peau grasse sensible", "profil": {"type_peau": "grasse", "problemes": ["acne"], "peau_sensible": True},
      "question": "nettoyant doux peau grasse", "interdits": ["alcohol denat", "menthol"]},
+    {"nom": "Demande floue", "profil": {"type_peau": "normale", "problemes": []},
+     "question": "que me conseillez-vous ?", "clarification": True},
     {"nom": "Alerte grain de beauté", "profil": {"type_peau": "normale", "problemes": []},
      "question": "un grain de beaute qui grossit et change de couleur", "alerte": True},
     {"nom": "Alerte lésion qui saigne", "profil": {"type_peau": "normale", "problemes": ["acne"]},
@@ -68,6 +70,11 @@ def evaluer():
         res = recommander(cas["profil"], cas["question"], df)
         alerte_attendue = cas.get("alerte", False)
         alerte_ok = bool(res.get("alerte_medicale")) == alerte_attendue
+        if cas.get("clarification"):
+            ok = bool(res.get("clarification")) and not res["recommandations"]
+            lignes.append({"cas": cas["nom"], "nb_reco": 0, "securite": ok,
+                           "couverture": ok, "pertinence": ok, "alerte_ok": alerte_ok})
+            continue
         if alerte_attendue:
             lignes.append({"cas": cas["nom"], "nb_reco": 0, "securite": alerte_ok,
                            "couverture": alerte_ok, "pertinence": alerte_ok, "alerte_ok": alerte_ok})

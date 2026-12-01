@@ -49,6 +49,8 @@ def reponse_modele(profil, question, resultat):
     if resultat.get("alerte_medicale"):
         return (f"**{resultat['message']}**\n\nSignaux repérés : "
                 + ", ".join(resultat["alerte_medicale"]))
+    if resultat.get("clarification"):
+        return resultat["clarification"]
     if not resultat["recommandations"]:
         return ("Aucun produit du catalogue ne correspond à ce profil en toute sécurité. "
                 "Je conseille de demander l'avis du pharmacien titulaire ou d'un dermatologue.")
@@ -75,7 +77,8 @@ def reponse_modele(profil, question, resultat):
 
 def generer_reponse(profil, question, resultat):
     """Utilise le LLM choisi dans config.py, sinon la réponse modèle."""
-    if resultat.get("alerte_medicale") or config.LLM_FOURNISSEUR == "aucun":
+    if (resultat.get("alerte_medicale") or resultat.get("clarification")
+            or config.LLM_FOURNISSEUR == "aucun"):
         return reponse_modele(profil, question, resultat)
 
     if config.LLM_FOURNISSEUR == "ollama":

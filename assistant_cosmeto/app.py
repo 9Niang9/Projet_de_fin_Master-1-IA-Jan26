@@ -5,7 +5,7 @@ Lancement :  streamlit run app.py
 """
 import streamlit as st
 
-from moteur import charger_catalogue, recommander
+from moteur import charger_catalogue, recommander, resumer_besoin
 from llm import generer_reponse, construire_prompt
 from regles_securite import AVERTISSEMENT
 
@@ -52,6 +52,15 @@ if st.button("Obtenir un conseil", type="primary"):
         "allergies": [a.strip() for a in allergies_txt.split(",") if a.strip()],
     }
     res = recommander(profil, question, df)
+
+    # Résumé du besoin : le pharmacien vérifie et corrige le profil si besoin (F-01)
+    st.info("**Besoin compris :** " + resumer_besoin(profil, question)
+            + "  \nSi c'est inexact, corrigez le profil à gauche puis relancez.")
+
+    # Demande trop floue : question de clarification (T-07)
+    if res.get("clarification"):
+        st.warning(res["clarification"])
+        st.stop()
 
     # Alerte médicale : on bloque
     if res.get("alerte_medicale"):
