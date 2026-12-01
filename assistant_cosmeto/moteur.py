@@ -35,11 +35,12 @@ def charger_catalogue(chemin=config.CHEMIN_PRODUITS):
     df["problemes_liste"] = df["problemes"].fillna("").apply(
         lambda x: [normaliser(p) for p in str(x).split(config.SEP_LISTE) if p.strip()])
     df["ingredients_liste"] = df["ingredients"].fillna("").apply(decouper_ingredients)
-    for col in ["marque", "source", "categorie"]:
+    for col in ["marque", "source", "categorie", "date_maj"]:
         if col not in df.columns:
             df[col] = ""
     df["marque"] = df["marque"].fillna("")
     df["source"] = df["source"].fillna("")
+    df["date_maj"] = df["date_maj"].fillna("")
     return df
 
 
@@ -183,6 +184,7 @@ def recommander(profil, question="", catalogue=None, n=config.NB_RECOMMANDATIONS
         candidats.append({
             "id": prod["id"], "nom": prod["nom"], "marque": prod["marque"],
             "categorie": prod["categorie"], "source": prod["source"],
+            "date_maj": prod["date_maj"],
             "description": prod["description"], "ingredients": prod["ingredients"],
             "score": round(float(score), 2),
             "problemes_traites": communs,

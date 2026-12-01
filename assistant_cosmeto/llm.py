@@ -60,6 +60,8 @@ def reponse_modele(profil, question, resultat):
         raison = (f"traite : {', '.join(p['problemes_traites'])}"
                   if p["problemes_traites"] else "adapté au type de peau")
         lien = f" [fiche]({p['source']})" if p.get("source") else ""
+        if p.get("date_maj"):
+            lien += f" (mise à jour {p['date_maj']})"
         txt.append(f"{i}. **{p['nom']}** ({p['marque']}) — {raison}.{lien}")
         for a in p["avertissements"]:
             txt.append(f"   - Précaution : {a}")

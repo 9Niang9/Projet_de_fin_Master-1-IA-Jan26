@@ -142,6 +142,8 @@ def main(chemin):
             "description": f"{r['product_name']} ({cat_txt})" if cat_txt else str(r["product_name"]),
             "allergenes": r["allergens_str"] if pd.notna(r["allergens_str"]) else "",
             "source": r["url"],
+            # Date de dernière modification de la fiche OBF (ex : 2025-05-26)
+            "date_maj": str(r["last_modified_t"])[:10] if pd.notna(r["last_modified_t"]) else "",
         })
 
     out = pd.DataFrame(lignes).drop_duplicates(subset=["nom", "marque"])

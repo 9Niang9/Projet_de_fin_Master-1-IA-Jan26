@@ -20,6 +20,7 @@ COLONNES = {
     "ingredients": "ingredients",    # liste INCI séparée par des virgules
     "description": "description",
     "source": "source",              # lien Open Beauty Facts (attribution ODbL)
+    "date_maj": "date_maj",          # date de dernière mise à jour de la fiche
 }
 
 # Séparateurs utilisés dans le CSV

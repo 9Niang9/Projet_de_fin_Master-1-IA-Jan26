@@ -70,6 +70,11 @@ if st.button("Obtenir un conseil", type="primary"):
                 st.markdown(f"**{p['nom']}** – {p['marque']}  \n{p['categorie']} · score {p['score']}")
                 if p["source"]:
                     st.markdown(f"[Fiche Open Beauty Facts]({p['source']})")
+                # Date de la fiche : l'emballage actuel peut avoir changé depuis
+                if p["date_maj"]:
+                    st.caption(f"Fiche mise à jour le {p['date_maj']} – vérifier l'emballage actuel")
+                else:
+                    st.caption("Date de mise à jour inconnue – vérifier l'emballage actuel")
                 st.caption(p["ingredients"])
                 for a in p["avertissements"]:
                     st.warning(a)
