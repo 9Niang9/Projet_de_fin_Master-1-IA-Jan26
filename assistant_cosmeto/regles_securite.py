@@ -50,9 +50,9 @@ REGLES = [
         "condition": "tous",
         "ingredients": HYDROQUINONE,
         "niveau": "interdit",
-        "motif": "Hydroquinone interdite dans les cosmétiques en UE (Annexe II, sauf "
-                 "ongles artificiels usage pro). Produit dépigmentant à orienter vers un médecin.",
-        "source": "Règlement 1223/2009, Annexe II",
+        "motif": "Hydroquinone : non autorisée dans les soins de la peau en UE (seul usage permis : "
+                 "ongles artificiels, usage professionnel). Dépigmentant à orienter vers un médecin.",
+        "source": "Règlement 1223/2009, Annexe III (restriction)",
     },
     {
         "code": "R02",
