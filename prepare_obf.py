@@ -26,7 +26,7 @@ from collections import Counter
 from pathlib import Path
 
 import pandas as pd
-import requests
+from urllib.request import Request, urlopen
 
 OBF_URL = "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz"
 DATA_DIR = Path("data_Open Beauty Facts")
@@ -79,11 +79,13 @@ def download(url: str, dest: Path) -> Path:
         print(f"[info] {dest} existe déjà, téléchargement ignoré")
         return dest
     print(f"[info] téléchargement de {url}")
-    headers = {"User-Agent": "OBF-Data-Prep/1.0 (Open Beauty Facts bulk data download)"}
-    with requests.get(url, headers=headers, stream=True, timeout=60) as r:
-        r.raise_for_status()
+    request = Request(
+        url,
+        headers={"User-Agent": "OBF-Data-Prep/1.0 (Open Beauty Facts bulk data download)"},
+    )
+    with urlopen(request, timeout=60) as response:
         with open(dest, "wb") as f:
-            for chunk in r.iter_content(chunk_size=1 << 20):
+            while chunk := response.read(1 << 20):
                 f.write(chunk)
     return dest
 
